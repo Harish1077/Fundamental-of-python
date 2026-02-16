@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Premier Bank{% endblock %}
+{% block content %}
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card bg-primary text-white p-4">
+            <h4><i class="fas fa-user-circle"></i> Welcome, {{ user.name }}</h4>
+            <h2 class="display-4 fw-bold">Rs {{ balance }}</h2>
+            <p>Account: •••• •••• •••• 7890</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5><i class="fas fa-money-bill text-danger"></i> Withdraw Money</h5>
+            <form method="post" action="/withdraw">
+                <div class="mb-3">
+                    <input type="number" name="amount" class="form-control" placeholder="Amount (min 1000)" required>
+                </div>
+                <button type="submit" class="btn btn-danger w-100">Withdraw</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5><i class="fas fa-piggy-bank text-success"></i> Deposit Money</h5>
+            <form method="post" action="/deposit">
+                <div class="mb-3">
+                    <input type="number" name="amount" class="form-control" placeholder="Amount" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Deposit</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5><i class="fas fa-key text-info"></i> Change PIN</h5>
+            <form method="post" action="/change_pin">
+                <div class="mb-3">
+                    <input type="password" name="new_pin" class="form-control" placeholder="New PIN" required maxlength="4" pattern="\d{4}">
+                </div>
+                <div class="mb-3">
+                    <input type="password" name="confirm_pin" class="form-control" placeholder="Confirm PIN" required maxlength="4" pattern="\d{4}">
+                </div>
+                <button type="submit" class="btn btn-info w-100">Update PIN</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h5><i class="fas fa-history text-primary"></i> Recent Transactions</h5>
+            {% if transactions %}
+                <ul class="list-group">
+                    {% for t in transactions[-5:]|reverse %}
+                    <li class="list-group-item border-0 px-0">{{ t }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">No transactions yet.</p>
+            {% endif %}
+                <h5 class="card-title">
+                    <i class="fas fa-arrow-down text-success me-2"></i>Deposit Money
+                </h5>
+                <form action="/deposit" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Amount (₹)</label>
+                        <input type="number" name="amount" class="form-control" placeholder="Enter amount" min="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-plus-circle me-2"></i>Deposit
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6" data-aos="fade-left">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-arrow-up text-warning me-2"></i>Withdraw Cash
+                </h5>
+                <form action="/withdraw" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Amount (₹)</label>
+                        <input type="number" name="amount" class="form-control" placeholder="Min ₹1000, multiple of 100" min="1000" step="100" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="fas fa-minus-circle me-2"></i>Withdraw
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🌐 INTER‑BANK TRANSFER CARD (full width) -->
+    <div class="col-12" data-aos="fade-up">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-exchange-alt text-primary me-2"></i>Inter‑Bank Transfer
+                </h5>
+                <form action="/transfer" method="POST">
+                    <div class="row g-3">
+                        <div class="col-md-5">
+                            <label class="form-label">Recipient Account No.</label>
+                            <input type="text" name="recipient_account" class="form-control" placeholder="Enter account number" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Amount (₹)</label>
+                            <input type="number" name="amount" class="form-control" placeholder="Amount" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Destination Bank</label>
+                            <select name="target_bank" class="form-select" required>
+                                <option value="" disabled selected>Select bank</option>
+                                <option value="app_b">Premier Bank (Internal)</option>
+                                <option value="app_a">Friend’s Bank (NEO ATM)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane me-2"></i>Transfer Now
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="col-12" data-aos="fade-up">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-history me-2"></i>Recent Activity
+                </h5>
+                {% if transactions %}
+                    <div class="list-group">
+                        {% for t in transactions %}
+                            <div class="list-group-item d-flex align-items-center">
+                                {% if 'Deposited' in t or 'Received' in t %}
+                                    <i class="fas fa-circle-plus text-success me-3 fa-lg"></i>
+                                {% elif 'Withdrawn' in t %}
+                                    <i class="fas fa-circle-minus text-warning me-3 fa-lg"></i>
+                                {% elif 'Transferred' in t %}
+                                    <i class="fas fa-paper-plane text-primary me-3 fa-lg"></i>
+                                {% else %}
+                                    <i class="fas fa-key text-info me-3 fa-lg"></i>
+                                {% endif %}
+                                <span>{{ t }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-receipt fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No transactions yet</p>
+                    </div>
+                {% endif %}
+                <div class="mt-3 text-end">
+                    <a href="{{ url_for('view_transactions') }}" class="btn btn-outline-primary btn-sm">
+                        View All Transactions <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change PIN -->
+    <div class="col-md-6 mx-auto" data-aos="fade-up">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-key me-2"></i>Change ATM PIN
+                </h5>
+                <form action="/change_pin" method="POST">
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <input type="password" name="new_pin" class="form-control" placeholder="New 4-digit PIN" maxlength="4" pattern="\d{4}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="password" name="confirm_pin" class="form-control" placeholder="Confirm PIN" maxlength="4" pattern="\d{4}" required>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-outline-primary w-100">
+                                <i class="fas fa-save me-2"></i>Update PIN
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

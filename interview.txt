@@ -1,0 +1,13 @@
+self introduction
+Name,place,education backgroud,skills,
+dont mention about hobbies and strength until asked
+
+ask the following when asked about any questions:-
+role and responsibility once i get in 
+
+differnce between mutable and immutable
+is operator and == operato difference
+what is dynamically typed language and what is interpreter language 
+Dictionary
+memory allocation in python(important)
+error handling

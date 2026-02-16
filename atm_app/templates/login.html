@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Login - Premier Bank{% endblock %}
+{% block content %}
+<div class="row justify-content-center" style="height: 70vh; display: flex; align-items: center;">
+    <div class="col-md-5">
+        <div class="card p-5">
+            <h2 class="text-center mb-4"><i class="fas fa-university text-primary"></i> Premier Bank</h2>
+            <p class="text-center text-muted mb-4">Secure Banking Platform</p>
+            
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label"><i class="fas fa-lock"></i> ATM PIN</label>
+                    <input type="password" name="pin" class="form-control form-control-lg" 
+                           placeholder="Enter 4-digit PIN" required maxlength="4" pattern="\d{4}" inputmode="numeric">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100"><i class="fas fa-sign-in-alt"></i> Login</button>
+            </form>
+
+            <div class="text-center mt-3 text-muted small">
+                <p>Demo PIN: 1234</p>
+                <i class="fas fa-shield"></i> Your security is our priority
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
