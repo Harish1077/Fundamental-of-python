@@ -5,9 +5,7 @@ for digit in num:
     sum+=int(digit)**length
 if sum==int(num):
     print(f"{num} is an armstrong number")
-        
-
-
+    
 '''
 
         num = input("Enter a number: ")
